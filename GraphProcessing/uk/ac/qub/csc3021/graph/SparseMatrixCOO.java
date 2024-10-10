@@ -11,6 +11,8 @@ import java.io.PrintWriter;
 import java.io.IOException;
 import java.io.FileNotFoundException;
 import java.io.UnsupportedEncodingException;
+import java.sql.SQLOutput;
+import java.util.Arrays;
 import java.util.StringTokenizer;
 
 // This class represents the adjacency matrix of a graph as a sparse matrix
@@ -18,7 +20,9 @@ import java.util.StringTokenizer;
 public class SparseMatrixCOO extends SparseMatrix {
     // TODO: variable declarations
     // ...
-    int num_vertices; // Number of vertices in the graph
+	int[] source;
+	int[] destination;
+	int num_vertices; // Number of vertices in the graph
     int num_edges;    // Number of edges in the graph
 
     public SparseMatrixCOO( String file ) {
@@ -61,19 +65,23 @@ public class SparseMatrixCOO extends SparseMatrix {
 	    throw new Exception( "premature end of file" );
 	if( !line.equalsIgnoreCase( "COO" ) )
 	    throw new Exception( "file format error -- header" );
-	
+
 	num_vertices = getNext(rd);
 	num_edges = getNext(rd);
 
 	// TODO: Allocate memory for the COO representation
 	// ...
 
+	source = new int[ num_edges ];
+	destination = new int[ num_edges ];
+
 	int edge[] = new int[2];
 	for( int i=0; i < num_edges; ++i ) {
 	    getNextPair( rd, edge );
 	    // TODO:
 	    //    Insert edge with source edge[0] and destination edge[1]
-	    // ...
+	    source[i] = edge[0];
+		destination[i] = edge[1];
 	}
     }
 
@@ -89,6 +97,9 @@ public class SparseMatrixCOO extends SparseMatrix {
 	//    Calculate the out-degree for every vertex, i.e., the
 	//    number of edges where a vertex appears as a source vertex.
 	// ...
+        for (int i : source) {
+            outdeg[i] = outdeg[i] + 1;
+        }
     }
 
     public void edgemap( Relax relax ) {
@@ -97,6 +108,9 @@ public class SparseMatrixCOO extends SparseMatrix {
 	//    the contribution to the new PageRank value of a destination
 	//    vertex made by the corresponding source vertex
 	// ...
+		for( int i = 0; i < num_edges; ++i ) {
+			relax.relax( source[i], destination[i] );
+		}
     }
 
     public void ranged_edgemap( Relax relax, int from, int to ) {
