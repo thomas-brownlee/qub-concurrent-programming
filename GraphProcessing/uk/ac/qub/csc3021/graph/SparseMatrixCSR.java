@@ -105,9 +105,9 @@ public class SparseMatrixCSR extends SparseMatrix {
 	// ...
     }
 
-    public void ranged_edgemap( Relax relax, int from, int to ) {
-	// Only implement for parallel/concurrent processing
-	// if you find it useful. Not relevant for the first assignment.
+    public void ranged_edgemap(Relax relax, int from, int to) {
+        // Only implement for parallel/concurrent processing
+        // if you find it useful. Not relevant for the first assignment.
     }
 }
 
