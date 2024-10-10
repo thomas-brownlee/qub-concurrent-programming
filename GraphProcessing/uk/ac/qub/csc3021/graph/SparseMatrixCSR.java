@@ -17,47 +17,50 @@ import java.io.UnsupportedEncodingException;
 // a source vertex and a column index corresponds to a destination
 public class SparseMatrixCSR extends SparseMatrix {
     // TODO: variable declarations
-    // ...
+    int[] index;
+    int[] destination;
+
     int num_vertices; // Number of vertices in the graph
     int num_edges;    // Number of edges in the graph
 
-    public SparseMatrixCSR( String file ) {
-	try {
-	    InputStreamReader is
-		= new InputStreamReader( new FileInputStream( file ), "UTF-8" );
-	    BufferedReader rd = new BufferedReader( is );
-	    readFile( rd );
-	} catch( FileNotFoundException e ) {
-	    System.err.println( "File not found: " + e );
-	    return;
-	} catch( UnsupportedEncodingException e ) {
-	    System.err.println( "Unsupported encoding exception: " + e );
-	    return;
-	} catch( Exception e ) {
-	    System.err.println( "Exception: " + e );
-	    return;
-	}
+    public SparseMatrixCSR(String file) {
+        try {
+            InputStreamReader is
+                    = new InputStreamReader(new FileInputStream(file), "UTF-8");
+            BufferedReader rd = new BufferedReader(is);
+            readFile(rd);
+        } catch (FileNotFoundException e) {
+            System.err.println("File not found: " + e);
+            return;
+        } catch (UnsupportedEncodingException e) {
+            System.err.println("Unsupported encoding exception: " + e);
+            return;
+        } catch (Exception e) {
+            System.err.println("Exception: " + e);
+            return;
+        }
     }
 
-    int getNext( BufferedReader rd ) throws Exception {
-	String line = rd.readLine();
-	if( line == null )
-	    throw new Exception( "premature end of file" );
-	return Integer.parseInt( line );
+    int getNext(BufferedReader rd) throws Exception {
+        String line = rd.readLine();
+        if (line == null)
+            throw new Exception("premature end of file");
+        return Integer.parseInt(line);
     }
 
-    void readFile( BufferedReader rd ) throws Exception {
-	String line = rd.readLine();
-	if( line == null )
-	    throw new Exception( "premature end of file" );
-	if( !line.equalsIgnoreCase( "CSR" ) && !line.equalsIgnoreCase( "CSC-CSR" ) )
-	    throw new Exception( "file format error -- header" );
-	
-	num_vertices = getNext(rd);
-	num_edges = getNext(rd);
+    void readFile(BufferedReader rd) throws Exception {
+        String line = rd.readLine();
+        if (line == null)
+            throw new Exception("premature end of file");
+        if (!line.equalsIgnoreCase("CSR") && !line.equalsIgnoreCase("CSC-CSR"))
+            throw new Exception("file format error -- header");
 
-	// TODO: Allocate memory for the CSR representation
-	// ...
+        num_vertices = getNext(rd);
+        num_edges = getNext(rd);
+
+        // TODO: Allocate memory for the CSR representation
+        index = new int[num_vertices + 1];
+        destination = new int[num_edges];
 
 	for( int i=0; i < num_vertices; ++i ) {
 	    line = rd.readLine();
