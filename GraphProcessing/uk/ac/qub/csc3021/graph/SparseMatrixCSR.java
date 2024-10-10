@@ -78,10 +78,14 @@ public class SparseMatrixCSR extends SparseMatrix {
     }
 
     // Return number of vertices in the graph
-    public int getNumVertices() { return num_vertices; }
+    public int getNumVertices() {
+        return num_vertices;
+    }
 
     // Return number of edges in the graph
-    public int getNumEdges() { return num_edges; }
+    public int getNumEdges() {
+        return num_edges;
+    }
 
 
     // Auxiliary function for PageRank calculation
