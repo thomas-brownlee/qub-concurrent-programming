@@ -103,14 +103,18 @@ public class SparseMatrixCSR extends SparseMatrix {
             outdeg[i] = index[i + 1] - index[i];
         }
     }
-    
-    // Apply relax once to every edge in the graph
-    public void edgemap( Relax relax ) {
-	// TODO:
-	//    Iterate over all edges in the sparse matrix and calculate
-	//    the contribution to the new PageRank value of a destination
-	//    vertex made by the corresponding source vertex
-	// ...
+
+    // Apply to relax once to every edge in the graph
+    public void edgemap(Relax relax) {
+        // TODO:
+        //    Iterate over all edges in the sparse matrix and calculate
+        //    the contribution to the new PageRank value of a destination
+        //    vertex made by the corresponding source vertex
+        for (int i = 0; i < num_vertices; i++) {
+            for (int j = index[i]; j < index[i + 1]; j++) {
+                relax.relax(i, destination[j]);
+            }
+        }
     }
 
     public void ranged_edgemap(Relax relax, int from, int to) {
