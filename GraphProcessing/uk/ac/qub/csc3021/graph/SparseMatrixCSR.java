@@ -62,19 +62,25 @@ public class SparseMatrixCSR extends SparseMatrix {
         index = new int[num_vertices + 1];
         destination = new int[num_edges];
 
-	for( int i=0; i < num_vertices; ++i ) {
-	    line = rd.readLine();
-	    if( line == null )
-		throw new Exception( "premature end of file" );
-	    String elm[] = line.split( " " );
-	    assert Integer.parseInt( elm[0] ) == i : "Error in CSR file";
-	    for( int j=1; j < elm.length; ++j ) {
-		int dst = Integer.parseInt( elm[j] );
-		// TODO:
-		//    Record an edge from source i to destination dst
-		// ...
-	    }
-	}
+        int count = 0;
+        for (int i = 0; i < num_vertices; ++i) {
+            line = rd.readLine();
+            if (line == null) {
+                throw new Exception("premature end of file");
+            }
+            String[] elm = line.split(" ");
+            assert Integer.parseInt(elm[0]) == i : "Error in CSR file";
+            for (int j = 1; j < elm.length; j++) {
+                int dst = Integer.parseInt(elm[j]);
+                // TODO:
+                //    Record an edge from source i to destination dst
+                // ...
+                destination[count] = dst;
+                count++;
+
+            }
+            index[i + 1] = count;
+        }
     }
 
     // Return number of vertices in the graph
