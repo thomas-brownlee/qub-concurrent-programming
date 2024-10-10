@@ -95,11 +95,13 @@ public class SparseMatrixCSR extends SparseMatrix {
 
 
     // Auxiliary function for PageRank calculation
-    public void calculateOutDegree( int outdeg[] ) {
-	// TODO:
-	//    Calculate the out-degree for every vertex, i.e., the
-	//    number of edges where a vertex appears as a source vertex.
-	// ...
+    public void calculateOutDegree(int outdeg[]) {
+        // TODO:
+        //    Calculate the out-degree for every vertex, i.e., the
+        //    number of edges where a vertex appears as a source vertex.
+        for (int i = 0; i < num_vertices; i++) {
+            outdeg[i] = index[i + 1] - index[i];
+        }
     }
     
     // Apply relax once to every edge in the graph
