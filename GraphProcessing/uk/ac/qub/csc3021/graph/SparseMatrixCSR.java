@@ -65,19 +65,14 @@ public class SparseMatrixCSR extends SparseMatrix {
         int count = 0;
         for (int i = 0; i < num_vertices; ++i) {
             line = rd.readLine();
-            if (line == null) {
-                throw new Exception("premature end of file");
-            }
+            if (line == null)throw new Exception("premature end of file");
             String[] elm = line.split(" ");
             assert Integer.parseInt(elm[0]) == i : "Error in CSR file";
             for (int j = 1; j < elm.length; j++) {
                 int dst = Integer.parseInt(elm[j]);
-                // TODO:
-                //    Record an edge from source i to destination dst
-                // ...
+                // TODO:  Record an edge from source i to destination dst
                 destination[count] = dst;
                 count++;
-
             }
             index[i + 1] = count;
         }
@@ -96,9 +91,8 @@ public class SparseMatrixCSR extends SparseMatrix {
 
     // Auxiliary function for PageRank calculation
     public void calculateOutDegree(int outdeg[]) {
-        // TODO:
-        //    Calculate the out-degree for every vertex, i.e., the
-        //    number of edges where a vertex appears as a source vertex.
+        // TODO: Calculate the out-degree for every vertex, i.e., the
+        //       number of edges where a vertex appears as a source vertex.
         for (int i = 0; i < num_vertices; i++) {
             outdeg[i] = index[i + 1] - index[i];
         }
