@@ -16,7 +16,7 @@ import java.io.UnsupportedEncodingException;
 // in compressed sparse rows format (CSR), where a row index corresponds to
 // a source vertex and a column index corresponds to a destination
 public class SparseMatrixCSR extends SparseMatrix {
-    // TODO: variable declarations
+    // TO-DO: variable declarations
     int[] index;
     int[] destination;
 
@@ -58,7 +58,7 @@ public class SparseMatrixCSR extends SparseMatrix {
         num_vertices = getNext(rd);
         num_edges = getNext(rd);
 
-        // TODO: Allocate memory for the CSR representation
+        // TO-DO: Allocate memory for the CSR representation
         index = new int[num_vertices + 1];
         destination = new int[num_edges];
 
@@ -70,7 +70,7 @@ public class SparseMatrixCSR extends SparseMatrix {
             assert Integer.parseInt(elm[0]) == i : "Error in CSR file";
             for (int j = 1; j < elm.length; j++) {
                 int dst = Integer.parseInt(elm[j]);
-                // TODO:  Record an edge from source i to destination dst
+                // TO-DO:  Record an edge from source i to destination dst
                 destination[count] = dst;
                 count++;
             }
@@ -91,7 +91,7 @@ public class SparseMatrixCSR extends SparseMatrix {
 
     // Auxiliary function for PageRank calculation
     public void calculateOutDegree(int outdeg[]) {
-        // TODO: Calculate the out-degree for every vertex, i.e., the
+        // TO-DO: Calculate the out-degree for every vertex, i.e., the
         //       number of edges where a vertex appears as a source vertex.
         for (int i = 0; i < num_vertices; i++) {
             outdeg[i] = index[i + 1] - index[i];
@@ -100,7 +100,7 @@ public class SparseMatrixCSR extends SparseMatrix {
 
     // Apply to relax once to every edge in the graph
     public void edgemap(Relax relax) {
-        // TODO:
+        // TO-DO:
         //    Iterate over all edges in the sparse matrix and calculate
         //    the contribution to the new PageRank value of a destination
         //    vertex made by the corresponding source vertex
