@@ -17,7 +17,7 @@ import java.util.Arrays;
 // in compressed sparse columns format (CSC). The incoming edges for each
 // vertex are listed.
 public class SparseMatrixCSC extends SparseMatrix {
-    // TODO: variable declarations
+    // TO-DO: variable declarations
     int[] index;
     int[] source;
 
@@ -59,19 +59,21 @@ public class SparseMatrixCSC extends SparseMatrix {
         num_vertices = getNext(rd);
         num_edges = getNext(rd);
 
-        // TODO: allocate data structures
+        // TO-DO: allocate data structures
         index = new int[num_vertices + 1];
         source = new int[num_edges];
 
         int count = 0;
         for (int i = 0; i < num_vertices; i++) {
             line = rd.readLine();
-            if (line == null) throw new Exception("premature end of file");
-            String[] elm= line.split(" ");
+            if (line == null)
+                throw new Exception("premature end of file");
+            String elm[] = line.split(" ");
             assert Integer.parseInt(elm[0]) == i : "Error in CSC file";
             for (int j = 1; j < elm.length; j++) {
                 int src = Integer.parseInt(elm[j]);
-                // TODO: Record an edge from source src to destination i
+                // TO-DO:
+                //    Record an edge from source src to destination i
                 source[count] = src;
                 count++;
             }
@@ -92,22 +94,21 @@ public class SparseMatrixCSC extends SparseMatrix {
 
     // Auxiliary function for PageRank calculation
     public void calculateOutDegree(int[] outdeg) {
-        // TODO: Calculate the out-degree for every vertex, i.e., the
-        //       number of edges where a vertex appears as a source vertex.
-        for (int i = 0; i < num_vertices; i++) {
-            outdeg[i] = index[i + 1] - index[i];
+        // TO-DO:
+        //    Calculate the out-degree for every vertex, i.e., the
+        //    number of edges where a vertex appears as a source vertex.
+        for (int i : source) {
+            outdeg[i] = outdeg[i] + 1;
         }
     }
 
     public void edgemap(Relax relax) {
-        // TODO:
+        // TO-DO:
         //    Iterate over all edges in the sparse matrix and call "relax"
         //    on each edge.
         for (int i = 0; i < num_vertices; i++) {
             for (int j = index[i]; j < index[i + 1]; j++) {
-                if (j < source.length) {  // Ensure we don't go out of bounds
-                    relax.relax(i, source[j]);
-                }
+                relax.relax(source[j], i);
             }
         }
     }
@@ -119,7 +120,6 @@ public class SparseMatrixCSC extends SparseMatrix {
         //    Iterate over partition indicated by from...to and calculate
         //    the contribution to the new PageRank value of a destination
         //    vertex made by the corresponding source vertex
-        // ...
     }
 }
 
