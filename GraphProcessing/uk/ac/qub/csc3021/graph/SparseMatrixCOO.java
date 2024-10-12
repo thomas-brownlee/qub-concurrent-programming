@@ -12,16 +12,16 @@ import java.io.IOException;
 import java.io.FileNotFoundException;
 import java.io.UnsupportedEncodingException;
 import java.sql.SQLOutput;
-import java.util.Arrays;
 import java.util.StringTokenizer;
 
 // This class represents the adjacency matrix of a graph as a sparse matrix
 // in coordinate format (COO)
 public class SparseMatrixCOO extends SparseMatrix {
-    // TODO: variable declarations
+    // TO-DO: variable declarations
     // ...
 	int[] source;
 	int[] destination;
+
 	int num_vertices; // Number of vertices in the graph
     int num_edges;    // Number of edges in the graph
 
@@ -69,16 +69,14 @@ public class SparseMatrixCOO extends SparseMatrix {
 	num_vertices = getNext(rd);
 	num_edges = getNext(rd);
 
-	// TODO: Allocate memory for the COO representation
-	// ...
-
+	// TO-DO: Allocate memory for the COO representation
 	source = new int[ num_edges ];
 	destination = new int[ num_edges ];
 
 	int edge[] = new int[2];
 	for( int i=0; i < num_edges; ++i ) {
 	    getNextPair( rd, edge );
-	    // TODO:
+	    // TO-DO:
 	    //    Insert edge with source edge[0] and destination edge[1]
 	    source[i] = edge[0];
 		destination[i] = edge[1];
@@ -93,17 +91,17 @@ public class SparseMatrixCOO extends SparseMatrix {
 
     // Auxiliary function for PageRank calculation
     public void calculateOutDegree( int outdeg[] ) {
-	// TODO:
+	// TO-DO:
 	//    Calculate the out-degree for every vertex, i.e., the
 	//    number of edges where a vertex appears as a source vertex.
 	// ...
         for (int i : source) {
-            outdeg[i] = outdeg[i] + 1;
+			outdeg[i] = outdeg[i] + 1;
         }
     }
 
     public void edgemap( Relax relax ) {
-	// TODO:
+	// TO-DO:
 	//    Iterate over all edges in the sparse matrix and calculate
 	//    the contribution to the new PageRank value of a destination
 	//    vertex made by the corresponding source vertex
