@@ -20,6 +20,7 @@ public class SparseMatrixCSC extends SparseMatrix {
     // TO-DO: variable declarations
     int[] index;
     int[] source;
+    long total_time = 0;
 
     int num_vertices; // Number of vertices in the graph
     int num_edges;    // Number of edges in the graph
@@ -106,11 +107,19 @@ public class SparseMatrixCSC extends SparseMatrix {
         // TO-DO:
         //    Iterate over all edges in the sparse matrix and call "relax"
         //    on each edge.
+        long startTime = System.nanoTime();
         for (int i = 0; i < num_vertices; i++) {
             for (int j = index[i]; j < index[i + 1]; j++) {
                 relax.relax(source[j], i);
             }
         }
+        long endTime = System.nanoTime();
+        total_time += (endTime - startTime);
+        long executionTime = (endTime - startTime) / 1000000;
+        System.out.println("Counting edgemap() time taken "
+                + executionTime + "ms" + ", total time taken "
+                + (total_time/1000000) + "ms"
+                );
     }
 
     public void ranged_edgemap(Relax relax, int from, int to) {
