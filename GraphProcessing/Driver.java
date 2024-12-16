@@ -35,25 +35,33 @@ class Driver {
 	String inputFileCSR = null;
 	String inputFileCSC = null;
 
-	for( int i=4; i < args.length; ++i ) {
-	    String ext = args[i].substring( args[i].lastIndexOf( "." ) + 1 );
-        switch (ext) {
-            case "csc" -> inputFileCSC = args[i];
-            case "csr" -> inputFileCSR = args[i];
-            case "coo" -> inputFileCOO = args[i];
-            case "csc-csr" -> {
-                inputFileCSC = args[i];
-                inputFileCSR = args[i];
-            }
-            default -> {
-                System.err.println("argument " + i + " has unrecognized filename extension \"" + ext + "\"");
-                System.err.println("Note that files must be decompressed before calling this program");
-                System.err.println("Usage: java Driver algorithm num-threads outputfile format inputfiles...");
-                return;
-            }
-        }
-	}
+		for (int i = 4; i < args.length; ++i) {
+			String ext = args[i].substring(args[i].lastIndexOf(".") + 1);
+			switch (ext.toLowerCase()) {
+				case "csc":
+					inputFileCSC = args[i];
+					break;
 
+				case "csr":
+					inputFileCSR = args[i];
+					break;
+
+				case "coo":
+					inputFileCOO = args[i];
+					break;
+
+				case "csc-csr":
+					inputFileCSC = args[i];
+					inputFileCSR = args[i];
+					break;
+
+				default:
+					System.err.println("argument " + i + " has unrecognized filename extension \"" + ext + "\"");
+					System.err.println("Note that files must be decompressed before calling this program");
+					System.err.println("Usage: java Driver algorithm num-threads outputfile format inputfiles...");
+					return;
+			}
+		}
 	// Tell us what you're doing
 	System.err.println( "Format: " + format );
 	System.err.println( "Input file CSR: " + inputFileCSR );
@@ -67,16 +75,29 @@ class Driver {
 
 	SparseMatrix matrix;
 
-	switch (format.toLowerCase()) {
-		case "csr" -> matrix = new SparseMatrixCSR(inputFileCSR);
-		case "csc", "ichoose" -> matrix = new SparseMatrixCSC(inputFileCSC);
-		case "coo" -> matrix = new SparseMatrixCOO(inputFileCOO);
-		default -> {
-			System.err.println("Unknown format '" + format + "'");
-			System.exit(43); // Kattis
-			return; // silence compiler errors
+		switch (format.toUpperCase()) {
+			case "CSR":
+				matrix = new SparseMatrixCSR(inputFileCSR);
+				break;
+
+			case "CSC":
+				matrix = new SparseMatrixCSC(inputFileCSC);
+				break;
+
+			case "COO":
+				matrix = new SparseMatrixCOO(inputFileCOO);
+				break;
+
+			case "ICHOOSE":
+				matrix = new SparseMatrixCSC(inputFileCSC);
+				break;
+
+
+			default:
+				System.err.println("Unknown format '" + format + "'");
+				System.exit(43); // Kattis
+				return; // silence compiler errors
 		}
-	}
 
 
 	double tm_input = (double)(System.nanoTime() - tm_start) * 1e-9;
