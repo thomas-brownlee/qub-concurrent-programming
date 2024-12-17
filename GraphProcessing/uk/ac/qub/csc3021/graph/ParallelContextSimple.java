@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.IntStream;
 
 public class ParallelContextSimple extends ParallelContext {
     private class ThreadSimple extends Thread {
@@ -24,7 +26,6 @@ public class ParallelContextSimple extends ParallelContext {
             matrix.ranged_edgemap(this.relax, this.from, this.to);
         }
     }
-
     ;
 
     public ParallelContextSimple(int num_threads_) {
@@ -43,21 +44,22 @@ public class ParallelContextSimple extends ParallelContext {
 
         int chunkSize = (numEdge + numThread - 1) / numThread;
 
-        List<ThreadSimple> threads = new ArrayList<>();
-        for (int i = 0; i < numThread; i++) {
+
+        ExecutorService executor = Executors.newFixedThreadPool(numThread);
+
+        IntStream.range(0, numThread).parallel().forEach(i -> {
             int from = i * chunkSize;
             int to = Math.min(from + chunkSize, numVertex);
-            ThreadSimple thread = new ThreadSimple(matrix, relax, from, to);
-            threads.add(thread);
-            thread.start();
-        }
+            matrix.ranged_edgemap(relax, from, to);
+        });
 
-        for (ThreadSimple thread : threads) {
-            try {
-                thread.join();
-            } catch (InterruptedException e) {
-                System.err.println("Thread interrupted: " + e.getMessage());
+        executor.shutdown();
+        try {
+            if (!executor.awaitTermination(60, TimeUnit.SECONDS)) {
+                executor.shutdownNow();
             }
+        } catch (InterruptedException e) {
+            executor.shutdownNow();
         }
     }
 }
