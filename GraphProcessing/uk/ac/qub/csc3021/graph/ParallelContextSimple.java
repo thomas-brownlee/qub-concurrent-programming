@@ -38,18 +38,16 @@ public class ParallelContextSimple extends ParallelContext {
     // The edgemap method for Q3 should create threads, which each process
     // one graph partition, then wait for them to complete.
     public void edgemap(SparseMatrix matrix, Relax relax) {
-        int numEdge = matrix.getNumEdges();
-        int numVertex = matrix.getNumVertices();
+        int numVertices = matrix.getNumVertices();
         int numThread = getNumThreads();
-
-        int chunkSize = (numEdge + numThread - 1) / numThread;
-
+        int chunkSize = (numVertices + numThread - 1) / numThread;
 
         ExecutorService executor = Executors.newFixedThreadPool(numThread);
 
+        // Using parallel stream to process the tasks in parallel
         IntStream.range(0, numThread).parallel().forEach(i -> {
             int from = i * chunkSize;
-            int to = Math.min(from + chunkSize, numVertex);
+            int to = Math.min(from + chunkSize, numVertices);
             matrix.ranged_edgemap(relax, from, to);
         });
 
