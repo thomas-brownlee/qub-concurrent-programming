@@ -44,7 +44,6 @@ public class ParallelContextSimple extends ParallelContext {
 
         ExecutorService executor = Executors.newFixedThreadPool(numThread);
 
-        // Using parallel stream to process the tasks in parallel
         IntStream.range(0, numThread).parallel().forEach(i -> {
             int from = i * chunkSize;
             int to = Math.min(from + chunkSize, numVertices);
