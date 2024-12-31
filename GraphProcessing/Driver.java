@@ -89,7 +89,7 @@ class Driver {
 				break;
 
 			case "ICHOOSE":
-				matrix = new SparseMatrixCSC(inputFileCSC);
+				matrix = new SparseMatrixPipelined(inputFileCSC);
 				break;
 
 
