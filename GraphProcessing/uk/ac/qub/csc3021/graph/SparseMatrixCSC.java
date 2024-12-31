@@ -116,7 +116,7 @@ public class SparseMatrixCSC extends SparseMatrix {
     public void ranged_edgemap(Relax relax, int from, int to) {
         // Only implement for parallel/concurrent processing
         // if you find it useful. Not relevant for the first assignment.
-        // TODO:
+        // TO-DO:
         //    Iterate over partition indicated by from...to and calculate
         //    the contribution to the new PageRank value of a destination
         //    vertex made by the corresponding source vertex
