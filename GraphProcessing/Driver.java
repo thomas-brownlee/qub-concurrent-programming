@@ -22,7 +22,8 @@ import uk.ac.qub.csc3021.graph.*;
 class Driver {
 
     public static void main( String[] args) {
-	if( args.length < 5 ) {
+		long startTime = System.nanoTime();
+		if( args.length < 5 ) {
 	    System.err.println( "Usage: java Driver algorithm num-threads output file format input files..." );
 	    return;
 	}
@@ -151,6 +152,9 @@ class Driver {
 	    ParallelContextHolder.get().terminate();
 	}
 	System.err.println( "All done" );
+	long endTime = System.nanoTime();
+	long executionTime = (endTime - startTime) / 1000000;
+	System.out.println("Counting total time taken "+ executionTime + "ms");
     }
 
     static void writeToFile( String file, double[] v ) {
